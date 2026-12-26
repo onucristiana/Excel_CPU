@@ -82,3 +82,56 @@ def create_full_adder_sheet(workbook):
         sheet[f"D{row}"] = "=" + sum_bit
         sheet[f"E{row}"] = "=" + carry_out
 
+def create_8bit_adder_sheet(workbook):
+    sheet = workbook.create_sheet("8-bit Adder")
+
+    sheet.append([
+        "Bit",
+        "Input A",
+        "Input B",
+        "Carry In",
+        "Sum",
+        "Carry Out"
+    ])
+
+    for bit in range(8):
+        row = bit + 2
+
+        sheet[f"A{row}"] = bit
+        sheet[f"B{row}"] = 0
+        sheet[f"C{row}"] = 0
+
+        if bit == 0:
+            sheet[f"D{row}"] = 0
+        else:
+            sheet[f"D{row}"] = f"=F{row - 1}"
+
+        sum_bit, carry_out = full_adder(
+            f"B{row}",
+            f"C{row}",
+            f"D{row}"
+        )
+
+        sheet[f"E{row}"] = "=" + sum_bit
+        sheet[f"F{row}"] = "=" + carry_out
+
+    sheet["A11"] = "Decimal A"
+    sheet["A12"] = "Decimal B"
+    sheet["A13"] = "Decimal Sum"
+    sheet["A14"] = "Overflow"
+
+    for column, result_row in [
+        ("B", 11),
+        ("C", 12),
+        ("E", 13)
+    ]:
+        terms = []
+
+        for bit in range(8):
+            terms.append(
+                f"{column}{bit + 2}*{2 ** bit}"
+            )
+
+        sheet[f"B{result_row}"] = "=" + "+".join(terms)
+
+    sheet["B14"] = "=F9"
