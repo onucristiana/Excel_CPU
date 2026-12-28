@@ -5,7 +5,7 @@ from components.adders import create_full_adder_sheet
 from components.adders import create_8bit_adder_sheet
 from components.registers import create_registers_sheet
 from components.arithmetic import create_subtraction_sheet
-
+from components.alu import create_alu_sheet
 
 def main():
     workbook = Workbook()
@@ -16,6 +16,7 @@ def main():
     create_8bit_adder_sheet(workbook)
     create_registers_sheet(workbook)
     create_subtraction_sheet(workbook)
+    create_alu_sheet(workbook)
 
     workbook.save("output/computer.xlsx")
 
