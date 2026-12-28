@@ -41,7 +41,11 @@ def create_instruction_sheet(workbook):
         column = get_column_letter(bit + 5)
 
         sheet[f"{column}2"] = f"Bit {7 - bit}"
-        sheet[f"{column}3"] = 0
+        source_column = get_column_letter(bit + 2)
+
+        sheet[f"{column}3"] = (
+            f"='Program Counter'!{source_column}12"
+        )
 
     # Decode opcode
     sheet["E5"] = "Opcode"
