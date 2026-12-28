@@ -8,6 +8,7 @@ from components.arithmetic import create_subtraction_sheet
 from components.alu import create_alu_sheet
 from components.memory import create_memory_sheet
 from components.instructions import create_instruction_sheet
+from components.control_unit import create_control_unit_sheet
 
 def main():
     workbook = Workbook()
@@ -21,7 +22,7 @@ def main():
     create_alu_sheet(workbook)
     create_memory_sheet(workbook)
     create_instruction_sheet(workbook)
-
+    create_control_unit_sheet(workbook)
 
     workbook.save("output/computer.xlsx")
 
