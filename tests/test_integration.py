@@ -42,26 +42,16 @@ class TestIntegration(unittest.TestCase):
         self.workbook = load_workbook(self.file)
 
     def set_instruction(self, address, opcode, operand):
-        instruction = opcode * 16 + operand
+        row = address + 11
 
-        for bit in range(8):
-            value = (instruction >> (7 - bit)) & 1
+        self.workbook["Dashboard"][f"B{row}"] = opcode
+        self.workbook["Dashboard"][f"C{row}"] = operand
 
-            self.workbook["Program Memory"].cell(
-                row=address + 2,
-                column=bit + 2,
-                value=value
-            )
 
     def set_ram(self, address, number):
-        for bit in range(8):
-            value = (number >> bit) & 1
+        row = address + 11
 
-            self.workbook["RAM"].cell(
-                row=address + 2,
-                column=bit + 2,
-                value=value
-            )
+        self.workbook["Dashboard"][f"H{row}"] = number
 
     def execute(self):
         self.workbook.save(self.file)
@@ -151,6 +141,18 @@ class TestIntegration(unittest.TestCase):
 
         self.assertEqual(sheet["L2"].value, "INVALID")
         self.assertEqual(sheet["K2"].value, 0)
+
+    def test_dashboard_execution(self):
+        self.set_ram(5, 12)
+        self.set_ram(6, 9)
+
+        sheet = self.execute()
+
+        dashboard = sheet.parent["Dashboard"]
+
+        self.assertEqual(dashboard["I18"].value, 21)
+        self.assertEqual(dashboard["F3"].value, 21)
+        self.assertEqual(dashboard["J3"].value, "HALTED")
 
 
 if __name__ == "__main__":
