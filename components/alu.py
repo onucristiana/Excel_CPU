@@ -30,14 +30,14 @@ def create_alu_sheet(workbook):
     ])
 
     sheet["N1"] = "Opcode"
-    sheet["N2"] = 0
+    sheet["N2"] = "='Control Unit'!B13"
 
     for bit in range(8):
         row = bit + 2
 
         sheet[f"A{row}"] = bit
-        sheet[f"B{row}"] = 0
-        sheet[f"C{row}"] = 0
+        sheet[f"B{row}"] = f"=CPU!B{bit + 10}"
+        sheet[f"C{row}"] = f"=CPU!C{bit + 10}"
 
         a = f"B{row}"
         b = f"C{row}"

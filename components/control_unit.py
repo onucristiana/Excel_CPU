@@ -14,7 +14,7 @@ def create_control_unit_sheet(workbook):
     sheet["B5"] = "=Instructions!F7"
 
     sheet["A6"] = "Zero Flag"
-    sheet["B6"] = 0
+    sheet["B6"] = "=CPU!B22"
 
     # Control signals
     sheet["A8"] = "Control Signal"

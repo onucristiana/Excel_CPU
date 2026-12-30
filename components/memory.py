@@ -36,10 +36,10 @@ def create_memory_sheet(workbook):
 
     # Memory controls
     sheet["L1"] = "Address"
-    sheet["L2"] = 0
+    sheet["L2"] = "='Control Unit'!B18"
 
     sheet["M1"] = "Write Enable"
-    sheet["M2"] = 0
+    sheet["M2"] = "='Control Unit'!B10"
 
     sheet["L4"] = "Data In"
     sheet["L5"] = "Data Out"
@@ -50,7 +50,7 @@ def create_memory_sheet(workbook):
         memory_column = get_column_letter(bit + 2)
 
         sheet[f"{column}3"] = f"Bit {bit}"
-        sheet[f"{column}4"] = 0
+        sheet[f"{column}4"] = f"=CPU!B{bit + 10}"
 
         sheet[f"{column}5"] = (
             f"=INDEX({memory_column}2:"
