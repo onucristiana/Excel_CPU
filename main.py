@@ -13,6 +13,7 @@ from components.program_memory import create_program_memory_sheet
 from components.program_counter import create_program_counter_sheet
 from components.cpu import create_cpu_sheet
 from components.execution import create_execution_sheet
+from components.dashboard import create_dashboard_sheet
 
 def main():
     workbook = Workbook()
@@ -31,6 +32,7 @@ def main():
     create_program_counter_sheet(workbook)
     create_cpu_sheet(workbook)
     create_execution_sheet(workbook)
+    create_dashboard_sheet(workbook)
 
     workbook.save("output/computer.xlsx")
 
